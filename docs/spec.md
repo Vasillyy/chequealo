@@ -25,7 +25,11 @@ Es un proyecto personal de portfolio, hecho por un estudiante de ciberdefensa, p
 
 La respuesta tiene siempre cuatro partes:
 
-1. **Nivel de riesgo:** alto, medio o bajo.
+1. **Veredicto**, uno de cuatro:
+   - **ESTAFA**
+   - **POSIBLE ESTAFA**
+   - **INFORMACIÓN INSUFICIENTE, MANTENÉ CAUTELA** (captura ilegible, mensaje demasiado corto o sin contexto)
+   - **LEGÍTIMO** (decisión del autor: se usa esta palabra por claridad, siempre acompañada de las razones; significa "no encontramos señales de estafa")
 2. **Razones:** dos o tres, en palabras simples.
 3. **Qué hacer.**
 4. **Qué hacer si ya hizo clic o puso datos.**
@@ -34,7 +38,7 @@ Además hay una **vista para el desarrollador** con el detalle de lo que hizo ca
 
 ## 5. Qué NO hace
 
-- **Nunca dice "es seguro".** Un riesgo bajo significa "no encontramos señales", no "es seguro".
+- **Nunca promete que algo es seguro.** LEGÍTIMO significa "no encontramos señales de estafa"; las razones lo aclaran.
 - **Nunca abre el link.** Los links se analizan sin visitarlos.
 - **No guarda capturas ni datos personales.** La única excepción es que la persona acepte que su caso se use para mejorar el sistema, y aun así se guarda sin datos personales.
 
@@ -65,7 +69,14 @@ Además hay una **vista para el desarrollador** con el detalle de lo que hizo ca
 - **Piso para publicar:**
   - Detectar **al menos 9 de cada 10 estafas** (recall de estafas ≥ 90 %).
   - Dar falsa alarma en **menos de 1 de cada 10 mensajes legítimos** (tasa de falsos positivos < 10 %).
-- **Ante la duda, el resultado es riesgo medio.**
+- **Ante la duda, el resultado es POSIBLE ESTAFA.**
+- **Cómo se corrige (regla estricta):** una estafa está bien detectada si el veredicto es ESTAFA o POSIBLE ESTAFA. Un mensaje legítimo está bien solo si el veredicto es LEGÍTIMO; cualquier otro veredicto (incluido INFORMACIÓN INSUFICIENTE) cuenta como falsa alarma. Así un sistema que dice "posible estafa" a todo no puede aprobar.
+
+### Origen de los mensajes
+
+Los mensajes están escritos a mano, basados en patrones de estafa reales y documentados públicamente (alertas de bancos y organismos, campañas conocidas de smishing y phishing) y en notificaciones legítimas típicas. No contienen datos de personas reales. Cada mensaje anota en `patron` en qué caso real se basa. Los legítimos incluyen casos "difíciles" (alertas de seguridad reales, marketing con urgencia, códigos de verificación) y las estafas incluyen casos sin link (vishing, cuento del familiar).
+
+Archivos: `datos/desarrollo.jsonl` (40) y `datos/reservado.jsonl` (20). Formato: texto; en la etapa 3 se generan capturas a partir de los mismos textos.
 
 ## 9. Tecnologías decididas
 

@@ -1,0 +1,23 @@
+# Secretos: NUNCA al repo
+.env
+.env.*
+!.env.example
+
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Cachés y archivos generados por Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Cosas del editor y del sistema
+.vscode/
+.idea/
+.DS_Store

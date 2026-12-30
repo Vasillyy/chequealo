@@ -106,6 +106,7 @@ def test_safe_browsing_sin_clave_no_consulta():
     (httpx.Response(404), EstadoServicio.SIN_REGISTROS),
     (httpx.Response(429), EstadoServicio.ERROR),
     (httpx.Response(200, json={"data": {"attributes": {"last_analysis_stats": {"malicious": 7, "suspicious": 1}}}}), EstadoServicio.PELIGROSO),
+    (httpx.Response(200, json={"data": {"attributes": {"last_analysis_stats": {"malicious": 2, "suspicious": 1}}}}), EstadoServicio.SOSPECHOSO),
     (httpx.Response(200, json={"data": {"attributes": {"last_analysis_stats": {"malicious": 0, "harmless": 60}}}}), EstadoServicio.LIMPIO),
 ])
 def test_virustotal(respuesta, estado):

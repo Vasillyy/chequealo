@@ -53,6 +53,7 @@ class Senal(BaseModel):
 
 class EstadoServicio(str, Enum):
     PELIGROSO = "peligroso"  # el servicio lo tiene marcado como malicioso
+    SOSPECHOSO = "sospechoso"  # pocas marcas: puede ser un falso positivo
     LIMPIO = "limpio"  # el servicio lo conoce y no lo marcó
     SIN_REGISTROS = "sin_registros"  # el servicio no lo conoce (no es lo mismo que limpio)
     NO_DISPONIBLE = "no_disponible"  # falta la clave o no se consultó

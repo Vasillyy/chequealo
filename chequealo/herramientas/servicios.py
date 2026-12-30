@@ -19,6 +19,7 @@ from chequealo.modelos import EstadoServicio, ResultadoServicio
 URL_SAFE_BROWSING = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
 URL_VIRUSTOTAL = "https://www.virustotal.com/api/v3/domains/{dominio}"
 URL_RDAP = "https://rdap.org/domain/{dominio}"
+MINIMO_MOTORES_PELIGROSO = 3
 
 
 def sin_datos_extra(link: str) -> str:
@@ -70,7 +71,13 @@ def consultar_virustotal(dominio: str, clave: str | None, cliente: httpx.Client)
     stats = respuesta.json()["data"]["attributes"].get("last_analysis_stats", {})
     maliciosos, sospechosos = stats.get("malicious", 0), stats.get("suspicious", 0)
     detalle = f"{maliciosos} motores lo marcan malicioso, {sospechosos} sospechoso"
-    estado = EstadoServicio.PELIGROSO if maliciosos + sospechosos > 0 else EstadoServicio.LIMPIO
+    # Unos pocos motores se equivocan seguido (ej: eicar.org, sitio legítimo, tiene 2 marcas).
+    if maliciosos >= MINIMO_MOTORES_PELIGROSO:
+        estado = EstadoServicio.PELIGROSO
+    elif maliciosos + sospechosos > 0:
+        estado = EstadoServicio.SOSPECHOSO
+    else:
+        estado = EstadoServicio.LIMPIO
     return ResultadoServicio(servicio=nombre, estado=estado, detalle=detalle)
 
 

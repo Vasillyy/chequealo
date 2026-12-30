@@ -37,6 +37,45 @@ class Veredicto(str, Enum):
     LEGITIMO = "LEGÍTIMO"
 
 
+class Gravedad(str, Enum):
+    ALTA = "alta"
+    MEDIA = "media"
+    BAJA = "baja"
+
+
+class Senal(BaseModel):
+    """Una señal sospechosa encontrada en un link."""
+
+    codigo: str  # nombre corto para el programa, ej: "marca_imitada"
+    gravedad: Gravedad
+    descripcion: str  # explicación en palabras simples, para la persona
+
+
+class EstadoServicio(str, Enum):
+    PELIGROSO = "peligroso"  # el servicio lo tiene marcado como malicioso
+    LIMPIO = "limpio"  # el servicio lo conoce y no lo marcó
+    SIN_REGISTROS = "sin_registros"  # el servicio no lo conoce (no es lo mismo que limpio)
+    NO_DISPONIBLE = "no_disponible"  # falta la clave o no se consultó
+    ERROR = "error"  # falló la consulta (red, límite de uso, etc.)
+
+
+class ResultadoServicio(BaseModel):
+    servicio: str
+    estado: EstadoServicio
+    detalle: str = ""
+
+
+class RevisionLink(BaseModel):
+    """Todo lo que sabemos de un link, sin haberlo abierto nunca."""
+
+    link: str
+    dominio: str
+    dominio_oficial: bool
+    senales: list[Senal]
+    edad_dominio_dias: int | None = None  # None = no se pudo averiguar
+    servicios: list[ResultadoServicio] = []
+
+
 class Mensaje(BaseModel):
     """Lo único que ve un detector: el mensaje, sin la respuesta correcta."""
 

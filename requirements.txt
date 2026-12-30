@@ -1,2 +1,5 @@
+httpx==0.29.0
 pydantic==2.14.4
 pytest==9.2.0
+python-dotenv==1.2.5
+tldextract==5.4.0

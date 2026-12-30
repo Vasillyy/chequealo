@@ -13,7 +13,7 @@ puede ser phishing y qué hacer. Especificación completa: docs/spec.md.
 - Trabajá solo en la etapa actual. No adelantes etapas.
 
 ## Etapa actual
-Etapa 1 terminada (set de prueba + corrector). Próxima: etapa 2, herramientas para revisar links.
+Etapa 2 terminada (herramientas de links en chequealo/herramientas/). Próxima: etapa 3, un solo agente que decide.
 (Actualizar al pasar de etapa.)
 
 ## Reglas que no se rompen
@@ -36,3 +36,5 @@ Orquestación de agentes hecha a mano, sin frameworks.
 - Tests: `.venv/bin/pytest -q`
 - Medir un detector: `.venv/bin/python -m evals.medir --detector palabras_clave`
 - Set reservado (solo evaluación final): agregar `--set reservado --final`
+- Revisar links de un texto: `.venv/bin/python -m chequealo.herramientas.revisar "texto"` (`--sin-red` para solo controles propios)
+- Privacidad de links: a Safe Browsing va el link sin `?query`; a VirusTotal y RDAP solo el dominio. Nunca enviar links a escanear.

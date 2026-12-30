@@ -78,6 +78,19 @@ Los mensajes están escritos a mano, basados en patrones de estafa reales y docu
 
 Archivos: `datos/desarrollo.jsonl` (40) y `datos/reservado.jsonl` (20). Formato: texto; en la etapa 3 se generan capturas a partir de los mismos textos.
 
+## 8b. Revisión de links (etapa 2)
+
+Para cada link del mensaje, sin abrirlo nunca:
+
+1. **Controles propios** (sin red): marca imitada (usa "mercadopago" pero no es un dominio oficial), letras que imitan a otras (punycode), IP en lugar de nombre, `@` que esconde el destino, acortadores, extensiones muy usadas en estafas, palabras gancho en el dominio ("seguridad", "login"), falta de https.
+2. **Edad del dominio** vía RDAP (registro público, sin clave). Menos de 30 días es una señal alta.
+3. **Google Safe Browsing**: ¿está en la lista de sitios peligrosos de Google?
+4. **VirusTotal**: ¿cuántos antivirus marcan el dominio?
+
+Privacidad: a Safe Browsing se manda el link sin la parte `?...` (puede tener datos de la víctima). A VirusTotal y RDAP solo el dominio. Nunca se pide a VirusTotal que escanee un link nuevo (lo visitaría y quedaría público).
+
+Si un servicio falla o falta la clave, se sigue sin él y queda registrado como `no_disponible` o `error`. "Sin registros" no significa "limpio".
+
 ## 9. Tecnologías decididas
 
 | Área | Tecnología |
